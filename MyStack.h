@@ -24,7 +24,9 @@ namespace myStack {
             head = current = nullptr;
         }
         ~Stack() {
-            //delete
+            while (!isEmpty()) {
+                pop_back();
+            }
         }
 
         bool isEmpty()const {
