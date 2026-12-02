@@ -47,7 +47,32 @@ namespace myStack {
                 current = element;
             }
         }
-        void pop_back() { ...	}
-        void showStack()const{ ...	}
+        void pop_back() {
+            if (!isEmpty()) {
+                if (head != current) { //вузлів багато
+                    current = current->prev;
+
+                    delete current->next;
+                    current->next = nullptr;
+                }else { //head == current залишився 1 вузол
+                    delete head;
+
+                    head = current = nullptr;
+                }
+            }
+
+        }
+        void showStack()const {
+            if (isEmpty()) cout << "Stack is empty!\n";
+            else {
+                Node<U>*p = head;
+                while (p!= nullptr) {
+                    cout << p->info << " ";
+                    p = p->next;
+                }
+                cout << endl;
+            }
+
+        }
     };
 }
