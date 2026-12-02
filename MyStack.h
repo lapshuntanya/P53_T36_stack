@@ -42,7 +42,9 @@ namespace myStack {
                 head = current = element;
             }else {
                 current->next = element;
-                
+                element->prev = current;
+
+                current = element;
             }
         }
         void pop_back() { ...	}
